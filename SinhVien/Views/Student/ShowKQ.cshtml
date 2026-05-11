@@ -1,0 +1,262 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@{
+    ViewData["Title"] = "Kết quả đăng ký";
+    var mssv = ViewBag.MSSV as string ?? "";
+    var hoTen = ViewBag.HoTen as string ?? "";
+    var diemTB = ViewBag.DiemTB as string ?? "";
+    var chuyenNganh = ViewBag.ChuyenNganh as string ?? "";
+    var soLuong = ViewBag.SoLuong;
+
+    var tenNganhFull = chuyenNganh switch
+    {
+        "CNPM" => "Công nghệ phần mềm (CNPM)",
+        "HTTT" => "Hệ thống thông tin (HTTT)",
+        "ANM" => "An ninh mạng (ANM)",
+        "TTNT" => "Trí tuệ nhân tạo (TTNT)",
+        "MMT" => "Mạng máy tính (MMT)",
+        _ => chuyenNganh
+    };
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 24px 60px rgba(0,0,0,.18);
+            width: 100%;
+            max-width: 520px;
+            overflow: hidden;
+            animation: pop .5s cubic-bezier(.34,1.56,.64,1);
+        }
+
+        @@keyframes pop {
+            from {
+                opacity: 0;
+                transform: scale(.88);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #10b981, #059669);
+            padding: 32px 36px 28px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            display: block;
+            animation: bounce .6s .3s ease both;
+        }
+
+        @@keyframes bounce {
+            0% {
+                transform: scale(0);
+            }
+
+            60% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .card-header h1 {
+            font-size: 1.45rem;
+            font-weight: 700;
+        }
+
+        .card-header p.subtitle {
+            margin-top: 6px;
+            font-size: .87rem;
+            opacity: .9;
+        }
+
+        .card-body {
+            padding: 30px 36px 36px;
+        }
+
+        /* Thank-you message */
+        .thank-msg {
+            background: #f0fdf4;
+            border: 1.5px solid #bbf7d0;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 22px;
+            font-size: .96rem;
+            color: #065f46;
+            line-height: 1.65;
+        }
+
+            .thank-msg strong {
+                font-weight: 700;
+            }
+
+        /* Info table */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .9rem;
+            margin-bottom: 20px;
+        }
+
+            .info-table tr {
+                border-bottom: 1px solid #f3f4f6;
+            }
+
+                .info-table tr:last-child {
+                    border-bottom: none;
+                }
+
+            .info-table td {
+                padding: 11px 6px;
+                vertical-align: middle;
+            }
+
+                .info-table td:first-child {
+                    width: 44%;
+                    color: #6b7280;
+                    font-weight: 500;
+                }
+
+                .info-table td:last-child {
+                    color: #111827;
+                    font-weight: 600;
+                }
+
+        /* Peer count banner */
+        .peer-banner {
+            background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+            .peer-banner .peer-icon {
+                font-size: 2rem;
+                flex-shrink: 0;
+            }
+
+            .peer-banner .peer-text {
+                font-size: .88rem;
+                color: #4c1d95;
+                line-height: 1.5;
+            }
+
+            .peer-banner .peer-count {
+                font-size: 1.6rem;
+                font-weight: 700;
+                color: #6d28d9;
+            }
+
+        .btn-back {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: .95rem;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            letter-spacing: .04em;
+            transition: opacity .2s, transform .15s;
+        }
+
+            .btn-back:hover {
+                opacity: .9;
+                transform: translateY(-1px);
+            }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="success-icon">🎉</span>
+            <h1>Đăng ký thành công!</h1>
+            <p class="subtitle">Thông tin của bạn đã được ghi nhận</p>
+        </div>
+
+        <div class="card-body">
+
+            <div class="thank-msg">
+                Cảm ơn bạn <strong>@mssv</strong> – <strong>@hoTen</strong> đã đăng ký chuyên ngành
+                <strong>@tenNganhFull</strong>. Chúc bạn học tập tốt! 🏫
+            </div>
+
+            <table class="info-table">
+                <tr>
+                    <td>📋 MSSV</td>
+                    <td>@mssv</td>
+                </tr>
+                <tr>
+                    <td>👤 Họ tên</td>
+                    <td>@hoTen</td>
+                </tr>
+                <tr>
+                    <td>📊 Điểm TB</td>
+                    <td>@diemTB</td>
+                </tr>
+                <tr>
+                    <td>🎓 Chuyên ngành</td>
+                    <td>@tenNganhFull</td>
+                </tr>
+            </table>
+
+            <div class="peer-banner">
+                <span class="peer-icon">👥</span>
+                <div class="peer-text">
+                    Số lượng SV đã đăng ký ngành giống bạn là:
+                    <div class="peer-count">@soLuong</div>
+                </div>
+            </div>
+
+            <a href="/Student/Index" class="btn-back">← Đăng ký thêm</a>
+        </div>
+    </div>
+
+</body>
+</html>
